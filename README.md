@@ -132,7 +132,7 @@ POST /certificates/issue
 
 ```json
 {
-  "hash": "POOJA_CERT_001"
+  "hash": "CERT_001"
 }
 ```
 
@@ -144,7 +144,7 @@ POST /certificates/verify
 
 ```json
 {
-  "hash": "POOJA_CERT_001"
+  "hash": "CERT_001"
 }
 ```
 
