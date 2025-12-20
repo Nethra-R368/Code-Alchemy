@@ -1,0 +1,15 @@
+[package]
+name = "cosmohacks"
+version = "1.0.0"
+authors = []
+
+[addresses]
+cosmohacks="0xc161f22d7f918f80e0a7139665e7df43120458f335f8f8e54101ee5e459f5466"
+[dev-addresses]
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
+
+[dev-dependencies]
