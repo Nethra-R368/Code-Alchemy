@@ -1,113 +1,152 @@
-# Code-Alchemy
-EduCred – Blockchain-Based Certificate Verification (Aptos)
+🎓 EduCred – Blockchain-Based Certificate Verification (Aptos)
 
-EduCred is a blockchain-backed certificate issuing and verification system built on the Aptos blockchain.
-It allows institutions to issue tamper-proof certificates and anyone to instantly verify their authenticity.
+EduCred is a **blockchain-powered certificate issuance and verification system** built using **Aptos Move**, **FastAPI**, and a **lightweight HTML/CSS/JavaScript frontend**.
+It ensures that certificates are **tamper-proof, verifiable, and trustless**.
 
-🧠 Problem Statement
+---
 
-Fake certificates are easy to generate and difficult to verify.
-Traditional verification systems are centralized, slow, and unreliable.
+## 🚀 Features
 
-✅ Solution
+* ✅ Issue certificates securely on **Aptos Devnet**
+* 🔍 Verify certificates instantly using hash comparison
+* 🔐 Prevents certificate tampering & duplication
+* 🌐 Simple web-based UI (no wallet needed for demo)
+* ⚡ FastAPI backend with Aptos SDK integration
 
-EduCred stores certificate hashes on the Aptos blockchain, making them:
+---
 
-Immutable
+## 🧱 Tech Stack
 
-Publicly verifiable
+### Frontend
 
-Tamper-proof
+* HTML
+* CSS
+* JavaScript (Fetch API)
+* Runs on a local static server
 
-Any modification to a certificate hash will fail verification immediately.
+### Backend
 
-🏗️ Tech Stack
-Blockchain
+* Python
+* FastAPI
+* Aptos Python SDK
 
-Aptos
+### Blockchain
 
-Move language
+* Aptos Blockchain (Devnet)
+* Smart Contract written in **Move**
 
-Devnet deployment
+---
 
-Backend
+## 📁 Project Structure
 
-FastAPI (Python)
-
-aptos-sdk
-
-REST API layer
-
-Frontend
-
-HTML + CSS + JavaScript
-
-Fetch API
-
-Runs on local static server
-
-📂 Project Structure
+```
 COSMO/
 │
-├── app/                     # Backend (FastAPI)
-│   ├── main.py               # FastAPI app entry
-│   ├── routes/               # API routes
+├── app/                         # Backend (FastAPI)
+│   ├── main.py                  # FastAPI entry point
+│   ├── routes/                  # API routes
 │   │   └── recommend.py
-│   ├── services/             # Business logic
-│   │   ├── aptos_service.py  # Aptos blockchain interaction
+│   ├── services/                # Business logic
+│   │   ├── aptos_service.py     # Aptos blockchain interaction
 │   │   ├── blockchain_service.py
 │   │   ├── hash_service.py
-│   │   └── ai_services.py
-│   ├── database.py
+│   │   ├── ai_services.py
+│   │   └── database.py
 │   ├── models.py
 │   ├── schemas.py
 │   └── __init__.py
 │
-├── frontend/                 # Frontend
+├── frontend/                    # Frontend
 │   ├── index.html
 │   ├── script.js
 │   └── style.css
 │
-├── sources/                  # Aptos Move smart contract
+├── sources/                     # Aptos Move smart contract
 │   └── certificates.move
 │
-├── Move.toml                 # Aptos Move config
-├── edudb.db                  # Local DB (optional)
-├── create_db.py
+├── Move.toml                    # Aptos Move config
+├── edudb.db                     # Local database (optional)
+├── create_db.py                 # DB setup script (optional)
 ├── tests/
 ├── venv/
 └── README.md
+```
 
+---
 
-🔗 Smart Contract
+## 🔗 Smart Contract
 
-Written in Move
+* Written in **Move**
+* Deployed on **Aptos Devnet**
+* Stores **certificate hashes on-chain**
+* Ensures immutability and public verification
 
-Deployed to Aptos Devnet
+---
 
-Stores certificate hashes on-chain
+## ⚙️ Setup & Run Instructions
 
-Prevents tampering & duplication
+### 1️⃣ Backend Setup
 
-Location:
+```bash
+# Activate virtual environment
+source venv/bin/activate  # (Linux/Mac)
+venv\Scripts\activate     # (Windows)
 
-sources/certificates.move
+# Install dependencies
+pip install -r requirements.txt
 
-🧠 How It Works
-1. Issue Certificate
+# Run backend
+uvicorn app.main:app --reload
+```
 
-User enters a certificate hash (e.g. POOJA_CERT_001)
+Backend runs at:
 
-Backend submits a transaction to Aptos
+```
+http://127.0.0.1:8000
+```
 
-Hash is stored immutably on-chain
+---
 
-2. Verify Certificate
+### 2️⃣ Frontend Setup
 
-User enters certificate hash
+```bash
+cd frontend
+python -m http.server 5500
+```
 
-Backend reads on-chain data
+Open in browser:
 
-If hash exists → ✅ Valid
+```
+http://localhost:5500
+```
 
-If not → ❌ Fake / Tampered
+---
+
+## 🧪 API Endpoints
+
+### ➕ Issue Certificate
+
+```
+POST /certificates/issue
+```
+
+```json
+{
+  "hash": "POOJA_CERT_001"
+}
+```
+
+### ✔ Verify Certificate
+
+```
+POST /certificates/verify
+```
+
+```json
+{
+  "hash": "POOJA_CERT_001"
+}
+```
+
+---
+
